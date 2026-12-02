@@ -238,13 +238,24 @@ details.panel summary{cursor:pointer;font-weight:700;color:var(--p);font-size:1.
 .fl{display:flex;flex-direction:column;gap:.15rem}.fl button{display:flex;justify-content:space-between;background:none;border:0;text-align:left;padding:.4rem .5rem;border-radius:6px;cursor:pointer;font-size:.88rem}.fl button.on{background:#eef2ec;color:var(--p);font-weight:700}.fl span{color:#8b948a}
 .pr{display:flex;gap:.4rem}.pr input{width:72px}.resh{display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin-bottom:.8rem;font-size:.9rem}.resh select{width:auto}
 .pcv{position:relative;background:#f4f6f2}.pcb{border:0;padding:0;background:none;width:100%;cursor:pointer;display:block}
-.ribbon.top{background:#d9a441;color:#2a1f05}
+.ribbon.hot{background:#d9a441;color:#2a1f05}
 .fav{position:absolute;top:8px;right:8px;background:#fff;border:0;border-radius:50%;width:34px;height:34px;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.25)}
 footer.ft{background:#1f3a24;color:#cfd9cc;text-align:left;padding:2rem 1.2rem 1rem;margin-top:2rem;font-size:.85rem}
 .ftg{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:1.5rem}@media(max-width:700px){.ftg{grid-template-columns:1fr 1fr}}
 .ftg b{display:block;color:#fff;margin-bottom:.5rem}.ftg button{display:block;background:none;border:0;color:#cfd9cc;cursor:pointer;padding:.15rem 0;text-align:left}.ftg button:hover{color:#fff;text-decoration:underline}
 .flogo{margin-bottom:.6rem}.ftb{max-width:1100px;margin:1.5rem auto 0;padding-top:1rem;border-top:1px solid rgba(255,255,255,.15);font-size:.78rem;color:#a9b8a6}.ftb .lnk{color:#d9a441}
 
+/* ===== v8: ancho amplio estilo marketplace y corrección del listón ===== */
+:root{--wmax:1400px}
+main{max-width:var(--wmax);padding:0 1.5rem}
+#banner>div{max-width:var(--wmax);padding:0 1.5rem}
+.ftg,.ftb{max-width:var(--wmax)}
+.tr1{padding-left:max(1.5rem,calc((100% - var(--wmax))/2 + 1.5rem));padding-right:max(1.5rem,calc((100% - var(--wmax))/2 + 1.5rem))}
+#nav{padding-left:max(1.2rem,calc((100% - var(--wmax))/2 + 1.2rem));padding-right:max(1.2rem,calc((100% - var(--wmax))/2 + 1.2rem))}
+.shopx{grid-template-columns:250px minmax(0,1fr);gap:1.4rem}
+.pg{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+.hc{flex:0 0 200px}
+.shero{min-height:340px}.ss{padding:2.4rem 3.6rem}.ss h1{font-size:2.3rem}
 /* ===== v7: corrección del ancho y diseño adaptable (celular, tableta y computadora) ===== */
 html,body{max-width:100%;overflow-x:clip}
 main{grid-template-columns:minmax(0,1fr)}
@@ -1483,7 +1494,7 @@ function irACatalogo(){const g=$('#tGrid');if(g&&g.scrollIntoView)g.scrollIntoVi
 function card(l,rank){
   const top=topIds(3).includes(l.idLibro);
   return `<article class="pc ${l.stock<1?'out':''}"><div class="pcv"><button class="pcb" data-open="${l.idLibro}" aria-label="Ver detalle de ${esc(l.titulo)}">${cover(l)}</button>
-   ${l.stock<1?'<span class="ribbon">Agotado</span>':rank?`<span class="ribbon top">#${rank} más prestado</span>`:top?'<span class="ribbon top">Más prestado</span>':''}
+   ${l.stock<1?'<span class="ribbon">Agotado</span>':rank?`<span class="ribbon hot">#${rank} más prestado</span>`:top?'<span class="ribbon hot">Más prestado</span>':''}
    <button class="fav" data-fav="${l.idLibro}" aria-label="Favorito" title="${favs.has(l.idLibro)?'Quitar de favoritos':'Guardar en favoritos'}">${HEART(favs.has(l.idLibro))}</button></div>
    <div class="pci"><button class="pct" data-open="${l.idLibro}">${esc(l.titulo)}</button><small>${esc(l.autor)}</small>
    <div class="pcr"><span class="price">${money(l.precio)}</span>${stockTag(l)}</div>
